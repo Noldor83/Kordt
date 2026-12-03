@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patrick Kordt – Organisation · HR · Vertrieb</title>
+<meta name="description" content="Profil von Patrick Kordt, Rosendahl: Organisation, HR und Vertrieb.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sachlich, dunkel, wie die eigene Homepage, nur bei Nacht
+   IDEA: Bewerbungsmappe mit Reitern; Firmen-Laufzettel, Personalakte, vier Profil-Präsentationen
+   PICTURE: Firmenliste mit drei Haken; in den Profilen Porträt plus Rollenbalken
+   COLOUR and TYPE: Schwarz als Grund, Dunkelgrau-Flächen in zwei Stufen, Weiß; Archivo 800 + Inter
+   LAYOUT: schwarze Sticky-Navigation, graue Kacheln statt Linien, enge Abstände, max. 1100px */
+:root{color-scheme:dark;--bg:#050505;--panel:#161616;--panel2:#222222;--panel3:#2e2e2e;--line:#2a2a2a;
+--ink:#f3f3f3;--grey-dark:#c4c4c4;--grey:#8d8d8d;--mark:#3a3a3a}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{scroll-padding-top:64px;background:var(--bg)}
+body{font:16px/1.55 Inter,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-weight:800;letter-spacing:-.02em}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+nav{position:sticky;top:0;z-index:10;background:#000;border-bottom:1px solid var(--line);display:flex;justify-content:center}
+.nav-inner{display:flex;width:100%;max-width:1100px;overflow-x:auto;scrollbar-width:none}
+nav button{flex:1 0 auto;background:none;border:0;border-bottom:3px solid transparent;color:var(--grey);font-size:13px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:16px 16px 13px;min-height:50px;white-space:nowrap}
+nav button:hover{color:var(--ink)}
+nav button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink);background:var(--panel)}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 18px 56px}
+.head{background:var(--panel);padding:22px 20px 20px;border-left:4px solid var(--ink)}
+.head h1{font-size:clamp(28px,5vw,40px);line-height:1.05;margin-bottom:12px}
+.role-bar{background:var(--panel3);color:var(--ink);display:inline-block;font-size:14px;font-weight:700;letter-spacing:.05em;padding:9px 16px}
+.lead{color:var(--grey-dark);max-width:62ch;margin-top:10px;font-size:15px}
+.sub-nav{display:flex;flex-wrap:wrap;gap:4px;background:var(--panel);padding:4px;margin:12px 0 12px}
+.sub-nav button{flex:1 1 auto;background:none;border:0;padding:10px 12px;min-height:44px;font-weight:600;font-size:14px;color:var(--grey);line-height:1.2}
+.sub-nav button:hover{color:var(--ink)}
+.sub-nav button[aria-selected=true]{color:var(--ink);background:var(--panel3)}
+.sub-nav.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:0}
+.sub-nav.four button{text-align:center;padding:10px 6px;font-size:13px}
+.sub-nav.small{margin-top:-8px;background:var(--panel2)}
+.counts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:12px 0}
+.counts button{background:var(--panel);border:0;border-bottom:3px solid transparent;padding:12px 14px;text-align:left;min-height:68px}
+.counts button[aria-pressed=true]{border-bottom-color:var(--ink);background:var(--panel2)}
+.counts b{display:block;font-family:Archivo,sans-serif;font-size:26px;line-height:1.1}
+.counts span{font-size:12px;color:var(--grey);font-weight:600}
+.firm-list,.entries{display:flex;flex-direction:column;gap:6px}
+.firm{background:var(--panel);padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px}
+.firm .num{font-size:12px;font-weight:700;color:var(--grey);letter-spacing:.08em}
+.firm h2{font-size:19px;line-height:1.2;margin-top:2px}
+.firm.s-kein{background:#0f0f0f}
+.firm.s-kein h2{text-decoration:line-through;text-decoration-thickness:2px;color:var(--grey)}
+.firm .role{color:var(--grey-dark);font-size:15px}
+.det{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}.det div{background:var(--panel2);padding:5px 10px;font-size:13px;line-height:1.3}.det dt{color:var(--grey);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em}.det dd{margin:0;color:var(--ink);font-weight:500}
+.firm a.ad{display:inline-block;margin-top:8px}
+.form select{border:1px solid var(--panel3);background:var(--bg);color:var(--ink);padding:10px 12px;font-size:16px;width:100%;text-transform:none;letter-spacing:0}
+.firm.form{grid-template-columns:minmax(0,1fr)}
+.firm .meta{font-size:14px;color:var(--grey);margin-top:2px}
+.firm a{color:var(--ink);font-weight:600;font-size:14px;text-underline-offset:3px}
+.checks{display:flex;gap:4px;align-self:center;flex-wrap:wrap}
+.chk{display:flex;align-items:center;gap:8px;border:0;background:var(--panel2);padding:8px 12px;min-height:44px;font-size:14px;font-weight:600;color:var(--grey-dark);text-align:left;line-height:1.2}
+.chk:hover{background:var(--panel3)}
+.chk i{flex:none;width:20px;height:20px;border:2px solid currentColor;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:800}
+.chk[aria-checked=true]{background:var(--ink);color:#000}
+.chk.k-ausstehend[aria-checked=true]{background:var(--grey-dark);color:#000}
+.chk.k-kein[aria-checked=true]{background:var(--panel3);color:var(--ink)}
+.firm .tools,.entry .tools{grid-column:1/-1;display:flex;justify-content:flex-end}
+.link-btn{background:none;border:0;color:var(--grey);font-size:13px;padding:4px 2px;min-height:32px;text-decoration:underline;text-underline-offset:3px}
+.link-btn.danger{color:var(--ink);font-weight:700}
+details.add{background:var(--panel2);padding:0 18px}
+details.add summary{cursor:pointer;font-family:Archivo,sans-serif;font-weight:800;font-size:17px;padding:16px 0;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.add summary::-webkit-details-marker{display:none}
+details.add summary::after{content:"+";color:var(--grey);font-weight:400;font-size:24px;transition:transform .25s}
+details.add[open] summary::after{transform:rotate(45deg)}
+.form{display:grid;gap:10px;padding:2px 0 18px;max-width:640px}
+.form label{font-size:12px;font-weight:600;color:var(--grey);text-transform:uppercase;letter-spacing:.06em;display:grid;gap:5px}
+.form input,.form textarea{border:1px solid var(--panel3);background:var(--bg);padding:10px 12px;font-size:16px;width:100%;text-transform:none;letter-spacing:0;color:var(--ink)}
+.form textarea{min-height:120px;resize:vertical}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+.btn{border:0;background:var(--ink);color:#000;padding:10px 18px;min-height:44px;font-weight:700;letter-spacing:.03em}
+.btn.ghost{background:var(--panel3);color:var(--ink)}
+.btn.right{margin-left:auto}
+.entry{background:var(--panel);padding:14px 18px;display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:2px 20px}
+.entry.nozeit{grid-template-columns:minmax(0,1fr)}
+.entry.form{background:var(--panel2)}
+.entry .zeit{font-size:13px;font-weight:700;color:var(--grey);letter-spacing:.04em;padding-top:3px}
+.entry h3{font-size:17px;line-height:1.3}
+.entry p{color:var(--grey-dark);margin-top:3px;white-space:pre-line;max-width:72ch;font-size:15px}
+mark{background:var(--mark);color:inherit;padding:0 4px;outline:1px dashed var(--grey)}
+.note{font-size:13px;color:var(--grey);margin:0 0 8px}
+.status{font-size:14px;padding:10px 14px;background:var(--panel2);border-left:3px solid var(--ink);margin:0 0 12px}
+.status:empty{display:none}
+.empty{color:var(--grey);padding:20px 18px;background:var(--panel)}
+.hero{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:center;background:var(--panel);padding:22px}
+.hero-photo{width:100%;aspect-ratio:310/452;background:var(--panel2) url(photo.png) center/cover no-repeat;filter:grayscale(100%)}
+.hero-text h1{font-size:clamp(28px,5vw,44px);margin-bottom:12px;line-height:1.05}
+.bar-list{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.bar{background:var(--panel)}
+.bar-head,.acc-head{width:100%;text-align:left;background:none;border:0;display:flex;align-items:center;gap:18px;padding:18px 20px}
+.bar-head[aria-expanded=true]{background:var(--panel2)}
+.bar-num{font-size:12px;font-weight:700;color:var(--grey);letter-spacing:.08em;width:24px;flex:none}
+.bar-title{font-family:Archivo,sans-serif;font-weight:800;font-size:19px;flex:1}
+.plus{font-size:24px;color:var(--grey);transition:transform .25s;flex:none;line-height:1}
+[aria-expanded=true] .plus{transform:rotate(45deg)}
+.panel{display:none;padding:18px 20px 22px}
+.panel.open{display:block}
+.about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:32px}
+.about-grid p,.career p{margin-bottom:12px;color:var(--grey-dark);max-width:64ch;font-size:15.5px}
+.about-grid p:last-child,.career p:last-child{margin-bottom:0}
+.facts{list-style:none;display:grid;gap:4px}
+.facts li{padding:10px 14px;background:var(--panel2);display:flex;flex-direction:column;gap:1px;font-size:15px}
+.facts li span:first-child{color:var(--grey);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.facts li span:last-child{font-weight:600}
+.acc{display:flex;flex-direction:column;gap:4px}
+.acc-item{background:var(--panel2)}
+.acc-head{justify-content:space-between;padding:14px 16px;font-family:Archivo,sans-serif;font-weight:700;font-size:16px;gap:12px}
+.acc-panel{display:none;padding:0 6px 6px}
+.acc-panel.open{display:block}
+.acc-panel div{background:var(--panel3);padding:10px 14px;margin-top:3px;color:var(--grey-dark);font-weight:500;font-size:14.5px}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:4px}
+.contact>div{background:var(--panel2);padding:12px 14px;color:var(--grey-dark);font-weight:500}
+.contact .label{display:block;color:var(--grey);font-size:12px;text-transform:uppercase;letter-spacing:.08em;font-weight:600;margin-bottom:2px}
+footer{text-align:center;color:var(--grey);font-size:13px;padding:22px 18px;border-top:1px solid var(--line)}
+@media(max-width:760px){.firm{grid-template-columns:minmax(0,1fr)}.checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:8px}.chk{flex-direction:column;justify-content:center;text-align:center;gap:4px;font-size:12.5px;padding:8px 4px;min-height:60px}.about-grid{grid-template-columns:minmax(0,1fr);gap:16px}}
+@media(max-width:600px){.wrap{padding:16px 10px 44px}.head{padding:18px 16px}.counts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.entry{grid-template-columns:minmax(0,1fr);padding:14px 16px}.firm{padding:14px 16px}
+.hero{grid-template-columns:110px minmax(0,1fr);gap:16px;padding:14px}.hero-text h1{font-size:26px;margin-bottom:8px}.role-bar{font-size:12.5px;padding:7px 10px}.hero .lead{font-size:13px}
+.bar-head{gap:12px;padding:16px}.bar-title{font-size:17px}.panel{padding:14px 14px 18px}
+.sub-nav.four button{font-size:12px;padding:8px 3px}nav button{padding:14px 12px 11px;font-size:12px}}
+@media(prefers-reduced-motion:no-preference){.panel.open,.acc-panel.open{animation:in .2s ease-out}@keyframes in{from{opacity:0;transform:translateY(-4px)}}}
+@media(prefers-reduced-motion:reduce){.plus,details.add summary::after{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap"><main id="main"></main></div>
+<footer>© 2026 Patrick Kordt</footer>
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FACTS=(exp)=>[['Alter','43'],['Standort','48720 Rosendahl'],['Aktuelle Position','Senior Business Consultant, Adecco'],['Region','Nord/West'],['Erfahrung',exp]];
+const P_PRIVAT='Privat bin ich ein absoluter Familienmensch mit einer Vorliebe für Gesellschaftsspiele, Modellbau und Kochen.';
+const P_IHK='Seit Mai 2026 bin ich geprüfter Personalreferent (IHK) und habe damit mein praktisches HR-Profil um ein fundiertes theoretisches Fundament ergänzt.';
+const P_UNTERLAGEN='Gerne stelle ich Ihnen meine vollständigen Unterlagen auf Anfrage zur Verfügung.';
+const PROFILES={
+ hrbp:{role:'HR Business Partner',sub:'empathisch · integer · strategisch · kommunikationsstark · lösungsorientiert',
+  about:['Mit über zehn Jahren Erfahrung im Human Resources Management bin ich ein vielseitiger HR-Generalist mit fundierter Expertise entlang des gesamten Employee Lifecycles. Durch meine Tätigkeit in der Personaldienstleistung habe ich Einblicke in die HR-Prozesse unterschiedlichster Unternehmen und Branchen gewonnen und diese mit den praktischen Anforderungen einer HR-Rolle im produzierenden Gewerbe ergänzt.',
+   'Kommunikationsstärke, Durchsetzungsvermögen und Fingerspitzengefühl zeichnen mich ebenso aus wie eine pragmatische, lösungsorientierte Arbeitsweise. Mit einer positiven Grundeinstellung und einer Prise Humor gelingt es mir, vertrauensvolle Beziehungen aufzubauen, Veränderungsprozesse erfolgreich zu begleiten und HR als verlässlichen sowie unternehmerisch denkenden Business Partner zu positionieren.',
+   'Führung kenne ich aus eigener Praxis. Ich habe Teams im HR-Bereich und im Vertrieb geführt und als Standortleiter bei der Liner Factory den Führungskreis aus Vertrieb, Einkauf, Produktion, Projektmanagement, Forschung und Entwicklung, Qualitätsmanagement und Buchhaltung geleitet.'],
+  facts:FACTS('10+ Jahre HR-Management'),
+  comp:[
+   ['Führung und Führungsverantwortung',['Führung von Teams im HR-Bereich und im Vertrieb','Leitung des Führungskreises am Standort mit Vertrieb, Einkauf, Produktion, Projektmanagement, Forschung und Entwicklung, Qualitätsmanagement und Buchhaltung','Disziplinarische Verantwortung und Weiterentwicklung von Führungskräften']],
+   ['Strategische Beratung an der Schnittstelle von HR und Business',['Übersetzung unternehmerischer Ziele in wirksame personalstrategische Maßnahmen','Beratung von Management und Führungskräften bei organisatorischen und personellen Entscheidungen','Auswertung relevanter KPI als Grundlage für personalstrategische Empfehlungen und Entscheidungen']],
+   ['Sparring und Unterstützung von Führungskräften',['Beratung in Führungsfragen, Konfliktsituationen und anspruchsvollen Mitarbeitergesprächen','Unterstützung bei der Entwicklung eines zeitgemäßen Führungsverständnisses und einer modernen Unternehmenskultur','Begleitung von Führungskräften in Veränderungsprozessen und bei schwierigen Entscheidungen']],
+   ['Gestaltung des Employee Lifecycles',['Begleitung aller relevanten Phasen vom Recruiting über Onboarding und Entwicklung bis hin zu Trennungssituationen','Sicherstellung einer konsistenten und positiven Employee Experience entlang des gesamten Beschäftigungsverhältnisses','Entwicklung passender Maßnahmen zur Mitarbeiterbindung, Leistungsförderung und Nachfolgeplanung']],
+   ['Begleitung von Veränderungs- und Organisationsentwicklungsprozessen',['Unterstützung bei Restrukturierungen, Wachstumsphasen und kulturellen Veränderungsprozessen','Weiterentwicklung von Aufbau- und Ablauforganisation in enger Abstimmung mit dem Business','Begleitung von Transformationsprozessen mit Blick auf Kommunikation, Akzeptanz und Umsetzbarkeit']],
+   ['Talentgewinnung und strategische Personalplanung',['Unterstützung bei Personalbedarfsplanung und zielgerichteter Besetzung kritischer Rollen','Entwicklung und Umsetzung geeigneter Recruiting- und Active-Sourcing-Strategien','Identifikation von Talentbedarfen sowie Aufbau nachhaltiger Talentpools und Nachfolgestrukturen']],
+   ['Sicherstellung arbeitsrechtlicher, prozessualer und operativer HR-Exzellenz',['Beratung in arbeitsrechtlich relevanten Fragestellungen und Begleitung personeller Einzelmaßnahmen','Optimierung und Standardisierung von HR-Prozessen und Richtlinien','Vertrauensvolle Zusammenarbeit mit dem Betriebsrat in mitbestimmungsrelevanten und personalpolitischen Themen']]],
+  career:['Mit kaufmännischem Hintergrund und einem frühen Einstieg ins Personalwesen habe ich meine berufliche Laufbahn gezielt an der Schnittstelle von HR, Recruiting, Vertrieb und Unternehmensentwicklung aufgebaut. Prägende Stationen bei Personaldienstleistern umfassten den Aufbau belastbarer Strukturen, die Entwicklung und Umsetzung wirksamer Recruiting- und Active-Sourcing-Maßnahmen, die Begleitung personalrelevanter Prozesse sowie die Zusammenarbeit im internationalen Umfeld, einschließlich Einsätzen vor Ort im Ausland. Ergänzt wird mein Profil durch Erfahrung als Referent an internationalen Universitäten, ausgeprägte Kommunikationsstärke, Fingerspitzengefühl und eine klare unternehmerische Denkweise.',
+   'Der Wechsel in das verarbeitende Gewerbe ermöglichte es mir, diese Erfahrung in einem produzierenden Umfeld weiter auszubauen und Verantwortung als Führungskraft bis hin zur Prokura zu übernehmen. Die enge Zusammenarbeit mit der Geschäftsführung, die Verantwortung für Standort, Mitarbeitende und Strukturen sowie die Weiterentwicklung von Prozessen auf operativer und strategischer Ebene schärften mein Profil als HR-Generalist und unternehmerisch geprägte Führungspersönlichkeit. Heute verbinde ich diese Erfahrung mit meiner Tätigkeit als Senior Business Consultant und einem hohen Anspruch an praxisnahe, wirksame Personalarbeit.',
+   P_IHK,P_PRIVAT,P_UNTERLAGEN]},
+ vertrieb:{role:'Vertrieb & Business Development',sub:'verhandlungssicher · beziehungsstark · zielorientiert · kommunikationsstark · pragmatisch',
+  about:['Seit über zehn Jahren verkaufe ich im B2B-Umfeld eine der erklärungsbedürftigsten Dienstleistungen überhaupt: Menschen. In der Personaldienstleistung habe ich Kunden aus Industrie, Metall, IT und Gesundheitswesen gewonnen und betreut, zuletzt unter anderem das Universitätsklinikum Münster. Dazu kommt Erfahrung mit öffentlichen Ausschreibungen im HR-Bereich.',
+   'Mein Vorteil im Vertrieb ist, dass ich beide Seiten kenne. Ich weiß, was ein Kunde wirklich braucht, und ich weiß, was ein Kandidat oder Mitarbeiter wirklich will. Daraus entstehen Angebote, die halten, und Kundenbeziehungen, die nicht beim ersten Preisgespräch enden. Gute Verkäufer erkenne ich übrigens meist schon im ersten Telefonat. Das hilft, wenn man selbst einer ist.',
+   'Ich habe Vertriebsteams geführt und bei der Liner Factory als Standortleiter den Führungskreis geleitet, zu dem neben Vertrieb und Einkauf auch Produktion, Projektmanagement, Forschung und Entwicklung, Qualitätsmanagement und Buchhaltung gehörten. Ich weiß also, wie Vertrieb im Zusammenspiel mit dem ganzen Unternehmen funktioniert.'],
+  facts:FACTS('10+ Jahre B2B-Vertrieb'),
+  comp:[
+   ['Führung im Vertrieb',['Führung und Entwicklung von Vertriebsteams','Leitung des Führungskreises am Standort, inklusive Vertrieb und Einkauf','Ziele setzen, nachhalten und gemeinsam erreichen']],
+   ['Neukundengewinnung und Akquise',['Systematische Ansprache von Unternehmen im B2B-Umfeld','Gesprächsführung am Telefon und vor Ort, vom Erstkontakt bis zum Abschluss','Aufbau eines belastbaren Netzwerks in der Region Nord/West']],
+   ['Kundenbetreuung und Key Accounts',['Langfristige Betreuung von Bestandskunden aus Industrie, IT und Gesundheitswesen','Verlässliche Ansprechperson für Geschäftsführung, Fachabteilungen und Personalabteilungen','Frühzeitiges Erkennen von Bedarfen und Zusatzpotenzial']],
+   ['Verhandlung und Angebotserstellung',['Konditionen-, Preis- und Vertragsverhandlungen auf Augenhöhe','Erstellung bedarfsgerechter Angebote für erklärungsbedürftige Dienstleistungen','Teilnahme an öffentlichen Ausschreibungen im HR-Bereich']],
+   ['Markt- und Branchenkenntnis',['Fundierte Kenntnis gewerblich-technischer Zielgruppen wie Mechatroniker, Elektriker und Industriemechaniker','Erfahrung in Metall, IT, Pflege und Gesundheitswesen','Internationaler Blick durch Arbeit mit Osteuropa, einschließlich Einsätzen vor Ort in der Ukraine']],
+   ['Vertriebsrecruiting und Talentbewertung',['Rekrutierung von Vertriebsprofilen, aktuell und in der Vergangenheit','Sicheres Einschätzen von Vertriebstalent im Gespräch','Eigenes System für Active Sourcing und Direktansprache']],
+   ['Schnittstelle Vertrieb und Organisation',['Übersetzung von Kundenanforderungen in umsetzbare interne Abläufe','Enge Abstimmung mit Geschäftsführung und operativen Bereichen','Pragmatische Lösungen statt Versprechen, die keiner halten kann']]],
+  career:['Mit kaufmännischem Hintergrund habe ich meine Laufbahn an der Schnittstelle von Vertrieb, Recruiting und HR aufgebaut. Bei Personaldienstleistern habe ich Kunden gewonnen und betreut, Recruiting- und Active-Sourcing-Strategien umgesetzt und im internationalen Umfeld gearbeitet, einschließlich Einsätzen vor Ort im Ausland.',
+   'Im verarbeitenden Gewerbe habe ich Verantwortung bis hin zur Prokura übernommen und eng mit der Geschäftsführung zusammengearbeitet. Investitionsanträge, Verbesserungen in Arbeitsalltag und Produktion und die Abstimmung mit Dienstleistern gehörten dazu. Heute verbinde ich diese Erfahrung mit meiner Tätigkeit als Senior Business Consultant.',
+   P_IHK,P_PRIVAT,P_UNTERLAGEN]},
+ organisation:{role:'Organisation & Office Management',sub:'strukturiert · zuverlässig · vorausschauend · pragmatisch · humorvoll',
+  about:['Ich baue gern Dinge auf, die danach einfach laufen. Bei Lux war ich vom ersten Arbeitstag an dabei und habe Büroeinrichtung, Kommunikationswege und IT selbst eingerichtet. Ich war am Ende länger dort als der Chef. Bei der Liner Factory habe ich für bis zu 50 Mitarbeiter die Personalstrukturen von Grund auf aufgebaut und Abläufe in Arbeitsalltag und Produktion verbessert. Als Standortleiter habe ich dort außerdem den Führungskreis geleitet, mit Vertrieb, Einkauf, Produktion, Projektmanagement, Forschung und Entwicklung, Qualitätsmanagement und Buchhaltung. Teams geführt habe ich sowohl im HR-Bereich als auch im Vertrieb.',
+   'Ordnung ist für mich kein Selbstzweck. Ordnung hält, wer zu faul zum Suchen ist. Fristen verpasse ich nicht, Daten pflege ich sauber, und ich lebe vor, was ich von anderen erwarte. Dazu kommen Erfahrung in der Personaladministration, in der Planung von Events und in der Zusammenarbeit mit der Geschäftsführung.',
+   'Als Sparringspartner bin ich in meinem Element. Ich setze mir gern visionäre Ziele, liebe Brainstorming und probiere Dinge aus. Bestehende Strukturen analysiere ich, stelle sie in Frage und mache sie besser. Und zwar mit den Leuten, die damit arbeiten: Ich hole sie ab, frage nach ihrer Meinung und sammle Blickwinkel, bevor etwas umgesetzt wird.'],
+  facts:FACTS('10+ Jahre Organisation, HR und Vertrieb'),
+  comp:[
+   ['Führung und Steuerung',['Leitung des Führungskreises am Standort mit Vertrieb, Einkauf, Produktion, Projektmanagement, Forschung und Entwicklung, Qualitätsmanagement und Buchhaltung','Teamführung im HR-Bereich und im Vertrieb','Abteilungsübergreifende Abstimmung auf gemeinsame Ziele']],
+   ['Aufbau- und Ablauforganisation',['Aufbau von Strukturen von Grund auf, vom ersten Arbeitstag eines Unternehmens an','Standardisierung und Verbesserung von Abläufen im Büro und in der Produktion','Klare Zuständigkeiten und verlässliche Kommunikationswege']],
+   ['Projektmanagement und Weiterentwicklung',['Strukturen analysieren, in Frage stellen und gezielt verbessern','Visionäre Ziele in umsetzbare Projekte mit klaren Schritten übersetzen','Beteiligte früh abholen, Meinungen und Blickwinkel einholen, Austausch organisieren']],
+   ['Sparring und Ideen',['Sparringspartner für Geschäftsführung und Führungskräfte','Brainstorming und Ausprobieren neuer Ansätze','Austausch und unterschiedliche Blickwinkel als Grundlage guter Entscheidungen']],
+   ['Büro- und IT-Organisation',['Einrichtung von Büro, Arbeitsplätzen und IT-Infrastruktur','Auswahl und Steuerung von Dienstleistern','Pragmatischer Einsatz digitaler Werkzeuge und KI im Arbeitsalltag']],
+   ['Personaladministration',['Arbeitsverträge, Vertragsänderungen und Zusatzvereinbarungen','Pflege von Personaldaten, Onboarding und Austritte','Abmahnungen, Kündigungen und Arbeitszeugnisse']],
+   ['Schnittstelle zur Geschäftsführung',['Vorbereitung von Entscheidungen und Investitionsanträgen','Umsetzung von Maßnahmen zur Verbesserung von Arbeitsalltag und Produktion','Verlässliche Nachverfolgung von Aufgaben und Fristen']],
+   ['Projekt- und Eventorganisation',['Planung und Durchführung von Firmenevents in der Personaldienstleistung und im verarbeitenden Gewerbe','Koordination interner und externer Beteiligter','Employer Branding und Stärkung der Identifikation der Mitarbeiter']],
+   ['Einkauf, Verhandlung und Budget',['Verhandlungen mit Lieferanten und Dienstleistern aus über zehn Jahren B2B-Erfahrung','Kostenbewusstsein bei Investitionen und laufenden Ausgaben','Zusammenarbeit mit Agentur für Arbeit und Jobcentern zu Förderungen']]],
+  career:['Mit kaufmännischem Hintergrund habe ich meine Laufbahn an der Schnittstelle von Organisation, HR, Recruiting und Vertrieb aufgebaut. Bei Lux habe ich das Unternehmen vom ersten Tag an mit aufgebaut, bei Personaldienstleistern Strukturen geschaffen und Prozesse im internationalen Umfeld begleitet.',
+   'Im verarbeitenden Gewerbe habe ich Verantwortung bis hin zur Prokura übernommen. Die enge Zusammenarbeit mit der Geschäftsführung, die Verantwortung für Standort, Mitarbeiter und Strukturen sowie die Weiterentwicklung von Prozessen haben mein Profil als Organisator mit unternehmerischem Blick geprägt. Heute verbinde ich diese Erfahrung mit meiner Tätigkeit als Senior Business Consultant.',
+   P_IHK,P_PRIVAT,P_UNTERLAGEN]}
+};
+PROFILES.kombi={role:'Organisation · HR · Vertrieb',sub:'strukturiert · zuverlässig · empathisch · verhandlungssicher · pragmatisch',
+  about:['Mich interessiert, wie sich Unternehmen entwickeln, welche Potenziale in ihnen stecken und was notwendig ist, um diese auch auszuschöpfen. Ich beschäftige mich gerne mit neuen Ideen, hinterfrage bestehende Abläufe und denke auch mal um die Ecke. Stillstand ist selten eine gute Lösung – gleichzeitig muss nicht alles verändert werden, nur weil es möglich ist.',
+   'Dabei ist mir der Blick für das Machbare wichtig. Im verarbeitenden Gewerbe habe ich als Standortleiter den Führungskreis aus Vertrieb, Einkauf, Produktion, Projektmanagement, Forschung und Entwicklung, Qualitätsmanagement und Buchhaltung geleitet. In HR und Vertrieb habe ich Teams geführt, Prozesse weiterentwickelt und Strukturen von Grund auf aufgebaut. Für mich zählt nicht allein eine gute Idee, sondern vor allem, dass sie sich in der Praxis bewährt.',
+   'Ich sehe mich als jemanden, der unternehmerisch mitdenkt, Zusammenhänge erkennt und gerne Verantwortung übernimmt. Für ein mittelständisches Unternehmen, das sich weiterentwickeln möchte, ohne seine Wurzeln aus den Augen zu verlieren, bin ich gerne ein verlässlicher Ansprechpartner an der Seite der Geschäftsführung – pragmatisch, kritisch, konstruktiv und mit dem Anspruch, Dinge gemeinsam voranzubringen.'],
+  facts:FACTS('10+ Jahre Organisation, HR und Vertrieb'),
+  comp:[
+   ['Organisation',['Leitung des Führungskreises am Standort mit Vertrieb, Einkauf, Produktion, Projektmanagement, Forschung und Entwicklung, Qualitätsmanagement und Buchhaltung','Sparringspartner für Geschäftsführung und Führungskräfte','Visionäre Ziele in konkrete, umsetzbare Schritte übersetzen','Projektmanagement von der Zielsetzung bis zur Umsetzung','Strukturen analysieren, in Frage stellen und gezielt verbessern','Beteiligte abholen, Meinungen und Blickwinkel einholen, Austausch moderieren','KPI-Auswertung, Budgetierung und Investitionsanträge','Aufbau von Organisations- und Personalstrukturen von Grund auf','Eingliederung in Konzernstrukturen','Standardisierung und Weiterentwicklung von Prozessen','Brainstorming, neue Ansätze entwickeln und ausprobieren','Einführung KI-basierter Werkzeuge in bestehende Abläufe','Personaladministration sicher und fristgerecht']],
+   ['HR',['Führung von Teams im HR-Bereich','Disziplinarische, strategische und rechtliche Personalverantwortung','Beratung und Weiterentwicklung von Führungskräften','Gesamter Employee Life Cycle für bis zu 50 Mitarbeiter','Personalgespräche bis hin zu Kritik- und Kündigungsgesprächen','Entwicklung einer Weiterbildungsstrategie für Produktionsmitarbeiter','Employer Branding und Mitarbeiterbindung','Zusammenarbeit mit Betriebsrat, Agentur für Arbeit und Jobcentern','Arbeitsverträge, Vertragsänderungen, Abmahnungen, Kündigungen und Zeugnisse','Recruiting und Active Sourcing für Fach- und Führungskräfte','Internationales Recruiting mit Schwerpunkt Osteuropa und langfristige Integration']],
+   ['Vertrieb',['Führung von Vertriebsteams','Über zehn Jahre B2B-Vertrieb','Konditionen- und Vertragsverhandlungen auf Augenhöhe','Neukundengewinnung und Key-Account-Betreuung','Vertriebstalent erkennen und rekrutieren','Steuerung von Dienstleistern und Vermittlungsagenturen','Öffentliche Ausschreibungen im HR-Bereich','Internationale Angebote und Kundenkommunikation']]],
+  career:PROFILES.organisation.career};
+
+function renderProfile(p){
+  const bars=[
+    ['Wer ich bin',`<div class="about-grid"><div>${p.about.map(x=>`<p>${esc(x)}</p>`).join('')}</div>
+      <ul class="facts">${p.facts.map(([l,v])=>`<li><span>${esc(l)}</span><span>${esc(v)}</span></li>`).join('')}</ul></div>`],
+    ['Kompetenzen',`<div class="acc">${p.comp.map(([t,subs])=>`<div class="acc-item"><button class="acc-head" aria-expanded="false"><span>${esc(t)}</span><span class="plus">+</span></button>
+      <div class="acc-panel">${subs.map(s=>`<div>${esc(s)}</div>`).join('')}</div></div>`).join('')}</div>`],
+    ['Werdegang',`<div class="career">${p.career.map(x=>`<p>${esc(x)}</p>`).join('')}</div>`],
+    ['Kontakt',`<div class="contact"><div><span class="label">E-Mail</span>pkordt@gmx.de</div><div><span class="label">Telefon</span>+49 178 802 7818</div><div><span class="label">Standort</span>48720 Rosendahl</div></div>`]];
+  return `<header class="hero"><div class="hero-photo" role="img" aria-label="Porträt Patrick Kordt"></div>
+    <div class="hero-text"><h1>Patrick Kordt</h1><span class="role-bar">${esc(p.role)}</span><p class="lead">${esc(p.sub)}</p></div></header>
+    
+    <div class="bar-list">${bars.map(([t,c],i)=>`<div class="bar"><button class="bar-head" aria-expanded="false"><span class="bar-num">0${i+1}</span><span class="bar-title">${t}</span><span class="plus">+</span></button><div class="panel">${c}</div></div>`).join('')}</div>`;
+}
+
+
+document.getElementById('main').innerHTML=renderProfile(PROFILES.kombi);
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.classList.contains('bar-head')||t.classList.contains('acc-head')){
+    const open=t.getAttribute('aria-expanded')!=='true';t.setAttribute('aria-expanded',open);t.nextElementSibling.classList.toggle('open',open)}
+});
+}
+</script>
+</body>
+</html>
